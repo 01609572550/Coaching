@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#1167d8"/>
+  <path d="M96 326V186l160-90 160 90v140l-160 90-160-90Z" fill="#0b8f6f"/>
+  <text x="256" y="302" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="142" font-weight="800" fill="#fff">IC</text>
+</svg>

@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1167d8">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/icon-192.svg" type="image/svg+xml">
+  <title>Ideal Coaching Center Management System</title>
+  <style>
+    :root {
+      --bg:#f6f8fb; --card:#fff; --soft:#f0f4fa; --text:#152238; --muted:#667085;
+      --line:#d9e2ef; --brand:#1167d8; --green:#098267; --red:#c93535; --warn:#aa6300;
+      --shadow:0 14px 36px rgba(21,34,56,.10); --r:8px;
+    }
+    [data-theme="dark"] {
+      --bg:#111827; --card:#172033; --soft:#202b43; --text:#f0f5ff; --muted:#aebbd0;
+      --line:#33445f; --brand:#6aa9ff; --green:#58d1af; --red:#ff8a8a; --warn:#ffc46b;
+      --shadow:0 14px 36px rgba(0,0,0,.28);
+    }
+    *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif;letter-spacing:0}
+    button,input,select,textarea{font:inherit} button{cursor:pointer}.hidden{display:none!important}
+    .login{min-height:100vh;display:grid;place-items:center;padding:20px;background:var(--bg)}
+    .login-card,.card,.modal-panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+    .login-card{width:min(420px,100%);padding:26px}.mark{width:50px;height:50px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,var(--brand),var(--green));color:white;font-weight:900;margin-bottom:14px}
+    h1,h2,h3{margin:0;line-height:1.2}h1{font-size:27px}h2{font-size:22px}h3{font-size:16px}p{color:var(--muted);line-height:1.5}
+    .app{min-height:100vh;display:grid;grid-template-columns:260px 1fr}.side{height:100vh;position:sticky;top:0;background:var(--card);border-right:1px solid var(--line);padding:16px;overflow:auto}
+    .brand{display:flex;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:12px}.brand .mark{width:40px;height:40px;margin:0}.brand span{display:block;color:var(--muted);font-size:12px;margin-top:3px}
+    .nav{display:grid;gap:6px}.nav button{border:0;background:transparent;color:var(--muted);text-align:left;border-radius:var(--r);padding:11px 12px}.nav button.active,.nav button:hover{background:var(--soft);color:var(--text)}
+    .main{min-width:0;padding:18px}.top{position:sticky;top:0;z-index:4;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:4px 0 16px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px)}
+    .actions{display:flex;gap:8px;align-items:center;justify-content:flex-end;flex-wrap:wrap}.menu{display:none}
+    .grid{display:grid;gap:14px}.stats{grid-template-columns:repeat(6,minmax(130px,1fr))}.two{grid-template-columns:minmax(0,1.2fr) minmax(320px,.8fr)}.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .card{padding:16px}.stat{min-height:105px;display:grid;align-content:space-between}.stat span{color:var(--muted);font-size:12px;font-weight:700;text-transform:uppercase}.stat strong{font-size:24px;overflow-wrap:anywhere}
+    .toolbar{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:12px}.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.form.one{grid-template-columns:1fr}.form.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+    label{display:grid;gap:6px;color:var(--muted);font-size:12px;font-weight:700}input,select,textarea{width:100%;min-height:41px;border:1px solid var(--line);border-radius:var(--r);padding:10px 11px;background:var(--card);color:var(--text);outline:none}textarea{min-height:78px;resize:vertical}
+    input:focus,select:focus,textarea:focus{border-color:var(--brand);box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 18%,transparent)}
+    .btn{min-height:39px;border:1px solid var(--line);border-radius:var(--r);background:var(--card);color:var(--text);padding:9px 12px;display:inline-flex;align-items:center;justify-content:center;gap:7px;text-decoration:none;white-space:nowrap}.btn:hover{background:var(--soft)}.primary{background:var(--brand);border-color:var(--brand);color:white}.good{background:var(--green);border-color:var(--green);color:white}.danger{background:var(--red);border-color:var(--red);color:white}.icon{width:40px;padding:0}
+    .badge{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;min-height:24px;padding:3px 9px;font-size:12px;font-weight:800;color:var(--muted);background:var(--soft)}.ok{color:var(--green)}.warn{color:var(--warn)}.bad{color:var(--red)}
+    .section{display:none}.section.active{display:block}.table-wrap{overflow:auto;border-top:1px solid var(--line)}table{width:100%;border-collapse:collapse;min-width:760px}th,td{padding:12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;font-size:14px}th{background:var(--soft);color:var(--muted);font-size:12px;text-transform:uppercase}.empty{text-align:center;color:var(--muted);padding:22px}
+    .timeline{display:grid;gap:10px;max-height:360px;overflow:auto}.item{border:1px solid var(--line);border-radius:var(--r);background:var(--soft);padding:12px}.item strong{display:block;margin-bottom:4px}.item span{font-size:13px;color:var(--muted)}
+    .modal{position:fixed;inset:0;background:rgba(10,18,32,.5);z-index:30;display:none;place-items:center;padding:16px}.modal.open{display:grid}.modal-panel{width:min(900px,100%);max-height:92vh;overflow:auto}.modal-head{position:sticky;top:0;background:var(--card);border-bottom:1px solid var(--line);padding:14px;display:flex;justify-content:space-between;gap:10px}.modal-body{padding:14px}
+    .toast-area{position:fixed;right:16px;bottom:16px;z-index:50;display:grid;gap:8px;width:min(360px,calc(100vw - 32px))}.toast{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--brand);border-radius:var(--r);box-shadow:var(--shadow);padding:12px}.toast.error{border-left-color:var(--red)}.toast.success{border-left-color:var(--green)}
+    .invoice{background:#fff;color:#172033;border:1px solid #d9e2ef;border-radius:10px;padding:26px}.invoice-top{display:flex;justify-content:space-between;gap:16px;border-bottom:2px solid #172033;padding-bottom:16px;margin-bottom:16px}.invoice-brand{display:flex;gap:13px;align-items:center}.invoice-logo{width:64px;height:64px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,#1167d8,#098267);color:white;font-weight:900;overflow:hidden}.invoice-logo img{width:100%;height:100%;object-fit:cover}.invoice small{color:#667085;display:block;margin-top:3px}.invoice-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}.box{border:1px solid #d9e2ef;border-radius:8px;padding:13px}.invoice dl{display:grid;grid-template-columns:120px 1fr;gap:7px 10px;margin:10px 0 0}.invoice dt{color:#667085}.invoice dd{margin:0;font-weight:700}.invoice table{min-width:0}.invoice th{background:#f0f4fa;color:#667085}.invoice-bottom{display:grid;grid-template-columns:180px 1fr 180px;gap:16px;align-items:end;margin-top:20px}.qr img{width:150px;height:150px;border:1px solid #d9e2ef;border-radius:8px}.sign{border-top:1px solid #172033;text-align:center;padding-top:8px;font-weight:800}
+    @media(max-width:1180px){.stats{grid-template-columns:repeat(3,minmax(140px,1fr))}.two{grid-template-columns:1fr}}
+    @media(max-width:820px){.app{grid-template-columns:1fr}.side{position:fixed;z-index:20;width:min(300px,86vw);transform:translateX(-100%);transition:.2s}body.menu-open .side{transform:none}.menu{display:inline-flex}.main{padding:14px}.stats,.three,.form,.form.three,.invoice-grid,.invoice-bottom{grid-template-columns:1fr}.invoice-top{flex-direction:column}}
+    @media print{body *{visibility:hidden}#invoicePrintArea,#invoicePrintArea *{visibility:visible}#invoicePrintArea{position:absolute;inset:0}.invoice{border:0}.no-print{display:none!important}}
+  </style>
+</head>
+<body>
+  <div id="loginShell" class="login">
+    <form id="loginForm" class="login-card">
+      <div class="mark">IC</div>
+      <h1>Ideal Coaching Center</h1>
+      <p>Management System</p>
+      <div class="form one">
+        <label>Username <input id="loginUsername" value="admin" autocomplete="username" required></label>
+        <label>Password <input id="loginPassword" type="password" autocomplete="current-password" required></label>
+        <button class="btn primary" type="submit">Login</button>
+      </div>
+    </form>
+  </div>
+
+  <div id="app" class="app hidden">
+    <aside class="side">
+      <div class="brand"><div class="mark">IC</div><div><strong>Ideal Coaching</strong><span>Admin Panel</span></div></div>
+      <nav id="nav" class="nav">
+        <button class="active" data-section="dashboard">Dashboard</button>
+        <button data-section="students">Students</button>
+        <button data-section="payments">Payments</button>
+        <button data-section="invoices">Invoices</button>
+        <button data-section="batches">Batches</button>
+        <button data-section="fees">Fee Structure</button>
+        <button data-section="reports">Reports</button>
+        <button data-section="settings">Settings</button>
+      </nav>
+    </aside>
+
+    <main class="main">
+      <header class="top">
+        <div>
+          <button id="menuBtn" class="btn icon menu" type="button">☰</button>
+          <h2 id="pageTitle">Dashboard</h2>
+          <p id="serverTime" style="margin:4px 0 0">Bangladesh Time</p>
+        </div>
+        <div class="actions" id="topActions">
+          <button class="btn" id="syncNowBtn" type="button">Sync Now</button>
+          <button class="btn" id="themeBtn" type="button">Light/Dark</button>
+          <button class="btn" id="refreshBtn" type="button">Refresh</button>
+          <button class="btn danger" id="logoutBtn" type="button">Logout</button>
+        </div>
+      </header>
+
+      <section id="dashboard" class="section active">
+        <div class="grid stats">
+          <div class="card stat"><span>Total Students</span><strong id="sTotalStudents">0</strong></div>
+          <div class="card stat"><span>Total Collection</span><strong id="sTotalCollection">0</strong></div>
+          <div class="card stat"><span>Monthly Collection</span><strong id="sMonthlyCollection">0</strong></div>
+          <div class="card stat"><span>Total Due</span><strong id="sTotalDue">0</strong></div>
+          <div class="card stat"><span>Today's Collection</span><strong id="sTodayCollection">0</strong></div>
+          <div class="card stat"><span>Pending Payments</span><strong id="sPending">0</strong></div>
+        </div>
+        <div class="grid two" style="margin-top:14px">
+          <div class="card"><div class="toolbar"><h3>Collection Analytics</h3><span class="badge">Current Year</span></div><canvas id="chart" height="250"></canvas></div>
+          <div class="card"><div class="toolbar"><h3>Recent Transactions</h3></div><div id="recent" class="timeline"></div></div>
+        </div>
+      </section>
+
+      <section id="students" class="section">
+        <div class="card">
+          <div class="toolbar">
+            <div class="form three" style="flex:1">
+              <label>Roll <input id="studentFilterRoll" placeholder="Search roll"></label>
+              <label>Class <input id="studentFilterClass" placeholder="Class"></label>
+              <label>Due Status <select id="studentFilterDue"><option value="">All</option><option>Due</option><option>Paid</option></select></label>
+            </div>
+            <button id="addStudentBtn" class="btn primary" type="button">Add Student</button>
+          </div>
+          <div class="table-wrap"><table><thead><tr><th>Roll</th><th>Name</th><th>Class</th><th>Subject</th><th>Batches</th><th>Due</th><th>Status</th><th>Actions</th></tr></thead><tbody id="studentsTable"></tbody></table></div>
+        </div>
+      </section>
+
+      <section id="payments" class="section">
+        <div class="grid two">
+          <div class="card">
+            <div class="toolbar"><h3>Collect Payment</h3><span class="badge">Background upload</span></div>
+            <form id="paymentForm" class="form">
+              <label>Roll Number <input id="payRoll" name="Roll" maxlength="6" required></label>
+              <label>Month <select id="payMonth" name="Month" required></select></label>
+              <label>Year <input id="payYear" name="Year" type="number" min="2000" max="2100" required></label>
+              <label>Category <select name="Category" required><option>Tuition Fee</option><option>Exam Fee</option><option>Sheet/Materials</option><option>Other Payments</option></select></label>
+              <label>Payment Method <select name="PaymentMethod" required><option>Cash</option><option>bKash</option><option>Nagad</option><option>Rocket</option><option>Bank Transfer</option></select></label>
+              <label>Paid Amount <input id="payAmount" name="PaidAmount" type="number" min="1" step="0.01" required></label>
+              <label>Discount Type <select name="DiscountType"><option>None</option><option>Fixed</option><option>Percentage</option></select></label>
+              <label>Discount Value <input name="DiscountValue" type="number" min="0" step="0.01"></label>
+              <label style="grid-column:1/-1">Comment <textarea name="Comment"></textarea></label>
+              <button class="btn good" type="submit">Save Payment</button>
+              <button class="btn" id="checkPayableBtn" type="button">Check Payable</button>
+            </form>
+            <div style="height:14px"></div>
+            <div class="toolbar"><h3>Add Manual Due</h3><span class="badge warn">For old/pending dues</span></div>
+            <form id="manualDueForm" class="form">
+              <label>Roll Number <input name="Roll" maxlength="6" required></label>
+              <label>Due Amount <input name="Amount" type="number" min="1" step="0.01" required></label>
+              <label>Month <select id="dueMonth" name="Month" required></select></label>
+              <label>Year <input id="dueYear" name="Year" type="number" min="2000" max="2100" required></label>
+              <label>Category <select name="Category"><option>Tuition Fee</option><option>Exam Fee</option><option>Sheet/Materials</option><option>Other Payments</option></select></label>
+              <label style="grid-column:1/-1">Comment <textarea name="Comment" placeholder="Reason for manual due"></textarea></label>
+              <button class="btn primary" type="submit">Add Due</button>
+            </form>
+          </div>
+          <div class="grid">
+            <div id="payableBox" class="card"><h3>Payment Summary</h3><p>Enter roll number to load due and history.</p></div>
+            <div class="card"><h3>Payment Timeline</h3><div id="paymentTimeline" class="timeline"><div class="empty">No student selected.</div></div></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="invoices" class="section">
+        <div class="card">
+          <div class="toolbar"><h3>Invoices</h3><div class="actions"><input id="invoiceSearch" placeholder="Invoice ID or Roll"><button id="invoiceSearchBtn" class="btn" type="button">Search</button></div></div>
+          <div id="invoiceResult" class="empty">Search an invoice or open one from payment history.</div>
+        </div>
+      </section>
+
+      <section id="batches" class="section"><div class="card"><div class="toolbar"><h3>Batches</h3><button id="addBatchBtn" class="btn primary" type="button">Add Batch</button></div><div class="table-wrap"><table><thead><tr><th>ID</th><th>Name</th><th>Class</th><th>Subject</th><th>Total Fee</th><th>Status</th><th>Actions</th></tr></thead><tbody id="batchesTable"></tbody></table></div></div></section>
+      <section id="fees" class="section"><div class="card"><div class="toolbar"><h3>Fee Structure</h3><button id="addFeeBtn" class="btn primary" type="button">Add Fee</button></div><div class="table-wrap"><table><thead><tr><th>ID</th><th>Scope</th><th>Tuition</th><th>Material</th><th>Exam</th><th>Other</th><th>Status</th><th>Actions</th></tr></thead><tbody id="feesTable"></tbody></table></div></div></section>
+
+      <section id="reports" class="section">
+        <div class="grid two">
+          <div class="card"><h3>Generate Report</h3><form id="reportForm" class="form"><label>Report Type <select name="reportType"><option>Monthly Collection Report</option><option>Due Report</option><option>Student-wise Report</option><option>Batch-wise Report</option><option>Expense/Income Summary</option></select></label><label>Month <select id="reportMonth" name="month"></select></label><label>Year <input id="reportYear" name="year" type="number"></label><button class="btn primary" type="submit">Generate</button><button class="btn" id="monthlyFeeBtn" type="button">Monthly Fee List</button></form></div>
+          <div class="card"><h3>Record Expense</h3><form id="expenseForm" class="form"><label>Category <input name="Category" placeholder="Rent, Salary, Utility"></label><label>Amount <input name="Amount" type="number" min="1" step="0.01" required></label><label>Date <input name="Date" type="date"></label><label>Method <input name="Method" placeholder="Cash"></label><label style="grid-column:1/-1">Comment <textarea name="Comment"></textarea></label><button class="btn good" type="submit">Save Expense</button></form></div>
+        </div>
+        <div class="card" style="margin-top:14px"><div class="toolbar"><h3>Report Result</h3><div class="actions"><button id="printReportBtn" class="btn">Print</button><button id="csvReportBtn" class="btn">Export Excel</button></div></div><div id="reportResult" class="empty">No report generated yet.</div></div>
+      </section>
+
+      <section id="settings" class="section">
+        <div class="card"><h3>Center Settings</h3><form id="settingsForm" class="form"><label>Center Name <input name="CenterName"></label><label>Logo URL <input name="LogoUrl"></label><label>Address <input name="Address"></label><label>Phone <input name="Phone"></label><label>Email <input name="Email"></label><label>Invoice Prefix <input name="InvoicePrefix"></label><label>Authorized Signature Name <input name="AuthorizedSignatureName"></label><label>Verification Base URL <input name="VerificationBaseUrl"></label><button class="btn primary" type="submit">Save Settings</button><button id="backupBtn" class="btn" type="button">Create Backup</button></form></div>
+      </section>
+    </main>
+  </div>
+
+  <div id="modal" class="modal"><div class="modal-panel"><div class="modal-head"><h3 id="modalTitle">Form</h3><button id="closeModal" class="btn icon" type="button">x</button></div><div id="modalBody" class="modal-body"></div></div></div>
+  <div id="toastArea" class="toast-area"></div>
+
+  <script>
+    const API_URL = 'https://script.google.com/macros/s/AKfycbz-SaGrpXQaDxMNJTDlKQOHAmAdo1pNwnrmTV7-oowdPB0bGYaRa67q-M-BVYeEMUfs/exec';
+    const QUEUE_KEY = 'icc_pending_queue_v2';
+    const CACHE_KEY = 'icc_offline_cache_v2';
+    const BDT = new Intl.NumberFormat('en-BD', { style:'currency', currency:'BDT', maximumFractionDigits:2 });
+    const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+    const state = { token:localStorage.getItem('icc_token') || '', settings:{}, students:[], batches:[], fees:[], dashboard:{}, report:null, syncing:false };
+    const $ = id => document.getElementById(id);
+    const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c]));
+    const money = v => BDT.format(Number(v || 0));
+    const dhakaDate = () => new Date(new Date().toLocaleString('en-US', { timeZone:'Asia/Dhaka' }));
+
+    function toast(msg,type=''){ const e=document.createElement('div'); e.className='toast '+type; e.textContent=msg; $('toastArea').appendChild(e); setTimeout(()=>e.remove(),4200); }
+    function debounce(fn, wait=500){ let t; return (...a)=>{ clearTimeout(t); t=setTimeout(()=>fn(...a), wait); }; }
+    function queue(){ try{return JSON.parse(localStorage.getItem(QUEUE_KEY)||'[]')}catch(e){return[]} }
+    function saveQueue(q){ localStorage.setItem(QUEUE_KEY, JSON.stringify(q)); syncBadge(); }
+    function saveOfflineCache(){ localStorage.setItem(CACHE_KEY, JSON.stringify({settings:state.settings,students:state.students,batches:state.batches,fees:state.fees,dashboard:state.dashboard,savedAt:new Date().toISOString()})); }
+    function loadOfflineCache(){ try{ const c=JSON.parse(localStorage.getItem(CACHE_KEY)||'null'); if(!c) return false; state.settings=c.settings||{}; state.students=c.students||[]; state.batches=c.batches||[]; state.fees=c.fees||[]; state.dashboard=c.dashboard||{}; renderAll(); showApp(); toast('Offline mode: showing saved browser data.','success'); return true; }catch(e){return false} }
+    function syncBadge(){ const old=$('syncBadge'); if(old) old.remove(); const n=queue().length; if(!n && navigator.onLine) return; const b=document.createElement('span'); b.id='syncBadge'; b.className='badge warn'; b.textContent=!navigator.onLine ? (n ? n+' saved offline' : 'offline') : n+' pending sync'; $('topActions').prepend(b); }
+    function enqueue(action,data,msg,after){ const q=queue(); q.push({id:Date.now()+'-'+Math.random().toString(16).slice(2),action,data,msg,at:new Date().toISOString(),tries:0}); saveQueue(q); toast(navigator.onLine ? 'Saved in browser. Uploading in background.' : 'Saved offline. It will upload when internet returns.','success'); syncQueue(after); }
+
+    async function api(action, data={}) {
+      const res = await fetch(API_URL, { method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify({action, token:state.token, ...data}) });
+      const json = await res.json();
+      if(!json.ok) throw new Error(json.error || 'Request failed');
+      return json.data;
+    }
+
+    async function syncQueue(after) {
+      if(state.syncing || !state.token || !navigator.onLine) { syncBadge(); return; }
+      state.syncing = true;
+      try {
+        let q = queue();
+        while(q.length) {
+          const item = q[0];
+          try {
+            item.tries = Number(item.tries || 0) + 1; saveQueue(q);
+            const out = await api(item.action, item.data);
+            q = queue().filter(x => x.id !== item.id); saveQueue(q);
+            toast(item.msg || 'Uploaded to Google Sheets.','success');
+            if(typeof after === 'function') after(out,item);
+          } catch(err) {
+            item.error = err.message; saveQueue(q);
+            toast('Background upload is waiting. It will retry.','error');
+            break;
+          }
+        }
+      } finally {
+        state.syncing = false;
+        if(!queue().length) setTimeout(()=>bootstrap(false).catch(()=>{}), 600);
+      }
+    }
+
+    function showLogin(){ state.token=''; localStorage.removeItem('icc_token'); $('loginShell').classList.remove('hidden'); $('app').classList.add('hidden'); }
+    function showApp(){ $('loginShell').classList.add('hidden'); $('app').classList.remove('hidden'); }
+
+    async function bootstrap(showError=true) {
+      try {
+        const d = await api('bootstrap');
+        state.settings = d.settings.settings || d.settings || {};
+        state.students = d.students || [];
+        state.batches = d.batches || [];
+        state.fees = d.feeStructures || [];
+        state.dashboard = d.dashboard || {};
+        renderAll(); showApp(); saveOfflineCache(); syncBadge(); syncQueue();
+      } catch(err) {
+        if(loadOfflineCache()) { syncBadge(); return; }
+        if(showError) toast(err.message,'error');
+        if(/session|login/i.test(err.message)) showLogin();
+        throw err;
+      }
+    }
+
+    function fillMonths(){ ['payMonth','reportMonth','dueMonth'].forEach(id=>{ $(id).innerHTML=months.map((m,i)=>`<option value="${i+1}">${m}</option>`).join(''); $(id).value=dhakaDate().getMonth()+1; }); $('payYear').value=dhakaDate().getFullYear(); $('reportYear').value=dhakaDate().getFullYear(); $('dueYear').value=dhakaDate().getFullYear(); }
+    function renderAll(){ renderDashboard(); renderStudents(); renderBatches(); renderFees(); fillSettings(); $('serverTime').textContent='Bangladesh Time: '+(state.dashboard.serverTime||''); }
+
+    function renderDashboard(){
+      const d=state.dashboard||{}; $('sTotalStudents').textContent=d.totalStudents||0; $('sTotalCollection').textContent=money(d.totalCollection); $('sMonthlyCollection').textContent=money(d.monthlyCollection); $('sTotalDue').textContent=money(d.totalDue); $('sTodayCollection').textContent=money(d.todaysCollection); $('sPending').textContent=d.pendingPayments||0;
+      $('recent').innerHTML=(d.recentTransactions||[]).map(p=>`<div class="item"><strong>${esc(p.InvoiceID)} - ${money(p.PaidAmount)}</strong><span>Roll ${esc(p.Roll)} - ${esc(p.Category)} - ${esc(p.PaymentMethod)} - ${esc(p.PaymentDateTime)}</span></div>`).join('') || '<div class="empty">No transactions yet.</div>';
+      drawChart(d.charts?.monthlyCollection||[]);
+    }
+    function drawChart(rows){ const c=$('chart'),ctx=c.getContext('2d'),r=window.devicePixelRatio||1,w=c.clientWidth,h=250;c.width=w*r;c.height=h*r;ctx.scale(r,r);ctx.clearRect(0,0,w,h);const max=Math.max(1,...rows.map(x=>Number(x.amount||0))),pad=28,bw=(w-pad*2)/12-7;ctx.strokeStyle=getComputedStyle(document.body).getPropertyValue('--line');ctx.beginPath();ctx.moveTo(pad,10);ctx.lineTo(pad,h-pad);ctx.lineTo(w-pad,h-pad);ctx.stroke();rows.forEach((x,i)=>{const bh=(h-pad-16)*Number(x.amount||0)/max,xx=pad+i*(bw+7)+5,yy=h-pad-bh;ctx.fillStyle='#1167d8';ctx.fillRect(xx,yy,Math.max(5,bw),bh);ctx.fillStyle=getComputedStyle(document.body).getPropertyValue('--muted');ctx.font='11px Arial';ctx.fillText(x.label||i+1,xx,h-8);}); }
+
+    function renderStudents(){ const roll=$('studentFilterRoll').value.trim(), cls=$('studentFilterClass').value.trim(), due=$('studentFilterDue').value; const rows=state.students.filter(s=>(!roll||String(s.Roll).includes(roll))&&(!cls||String(s.Class)===cls)&&(!due||(due==='Due'?Number(s.CurrentDue)>0:Number(s.CurrentDue)<=0))); $('studentsTable').innerHTML=rows.map(s=>`<tr><td><strong>${esc(s.Roll)}</strong></td><td>${esc(s.FullName)}<br><small>${esc(s.Phone)}</small></td><td>${esc(s.Class)}</td><td>${esc(s.SubjectType)}</td><td>${(s.BatchIds||[]).map(esc).join(', ')||'-'}</td><td><span class="badge ${Number(s.CurrentDue)>0?'warn':'ok'}">${money(s.CurrentDue)}</span></td><td><span class="badge ${s.Status==='Inactive'?'bad':'ok'}">${esc(s.Status)}</span></td><td><button class="btn" onclick="viewStudent('${esc(s.Roll)}')">View</button> <button class="btn" onclick="openStudentForm('${esc(s.Roll)}')">Edit</button></td></tr>`).join('') || '<tr><td colspan="8" class="empty">No students found.</td></tr>'; }
+    function renderBatches(){ $('batchesTable').innerHTML=state.batches.map(b=>`<tr><td><strong>${esc(b.BatchID)}</strong></td><td>${esc(b.BatchName)}</td><td>${esc(b.Class)}</td><td>${esc(b.SubjectType)}</td><td>${money(Number(b.MonthlyTuitionFee)+Number(b.MaterialFee)+Number(b.ExamFee)+Number(b.OtherFees))}</td><td><span class="badge ${b.Active==='Inactive'?'bad':'ok'}">${esc(b.Active)}</span></td><td><button class="btn" onclick="openBatchForm('${esc(b.BatchID)}')">Edit</button></td></tr>`).join('') || '<tr><td colspan="7" class="empty">No batches yet.</td></tr>'; }
+    function renderFees(){ $('feesTable').innerHTML=state.fees.map(f=>`<tr><td><strong>${esc(f.FeeID)}</strong></td><td>${esc(f.ScopeType)}: ${esc(f.ScopeValue)}</td><td>${money(f.TuitionFee)}</td><td>${money(f.MaterialFee)}</td><td>${money(f.ExamFee)}</td><td>${money(f.OtherFees)}</td><td><span class="badge ${f.Active==='Inactive'?'bad':'ok'}">${esc(f.Active)}</span></td><td><button class="btn" onclick="openFeeForm('${esc(f.FeeID)}')">Edit</button></td></tr>`).join('') || '<tr><td colspan="8" class="empty">No fee structure yet.</td></tr>'; }
+
+    function openModal(title,html){ $('modalTitle').textContent=title; $('modalBody').innerHTML=html; $('modal').classList.add('open'); }
+    function closeModal(){ $('modal').classList.remove('open'); $('modalBody').innerHTML=''; }
+    function batchChecks(sel=[]){ sel=Array.isArray(sel)?sel:String(sel||'').split(','); return state.batches.map(b=>`<label style="display:flex;gap:8px;align-items:center;font-size:13px"><input type="checkbox" name="BatchIds" value="${esc(b.BatchID)}" ${sel.includes(String(b.BatchID))?'checked':''} style="width:auto;min-height:auto"> ${esc(b.BatchName)} (${esc(b.BatchID)})</label>`).join('') || '<p>No batches created yet.</p>'; }
+
+    window.openStudentForm = function(roll=''){ const s=state.students.find(x=>String(x.Roll)===String(roll))||{}; openModal(roll?'Edit Student':'Add Student', `<form id="studentForm" class="form"><label>Roll Number <input name="Roll" maxlength="6" value="${esc(s.Roll)}" ${roll?'readonly':''}></label><label>Full Name <input name="FullName" value="${esc(s.FullName)}" required></label><label>Class <input name="Class" value="${esc(s.Class)}" required></label><label>Subject Type <select name="SubjectType"><option>ICT</option><option>English</option><option>Both</option><option>Others</option></select></label><label>Phone <input name="Phone" value="${esc(s.Phone)}"></label><label>Guardian Name <input name="GuardianName" value="${esc(s.GuardianName)}"></label><label>Guardian Phone <input name="GuardianPhone" value="${esc(s.GuardianPhone)}"></label><label>Admission Date <input name="AdmissionDate" type="date" value="${esc(String(s.AdmissionDate||'').slice(0,10))}"></label><label>Status <select name="Status"><option>Active</option><option>Inactive</option></select></label><label>Discount Type <select name="DiscountType"><option>None</option><option>Fixed</option><option>Percentage</option></select></label><label>Discount Value <input name="DiscountValue" type="number" min="0" step="0.01" value="${esc(s.DiscountValue||0)}"></label><label style="grid-column:1/-1">Address <textarea name="Address">${esc(s.Address)}</textarea></label><label style="grid-column:1/-1">Assigned Batches <div style="border:1px solid var(--line);border-radius:8px;padding:10px">${batchChecks(s.BatchIds||[])}</div></label><label style="grid-column:1/-1">Comment <textarea name="Comment">${esc(s.Comment)}</textarea></label><button class="btn primary" type="submit">Save Student</button></form>`); const f=$('studentForm'); f.SubjectType.value=s.SubjectType||'ICT'; f.Status.value=s.Status||'Active'; f.DiscountType.value=s.DiscountType||'None'; f.addEventListener('submit',e=>{e.preventDefault();const fd=new FormData(e.target),student=Object.fromEntries(fd.entries());student.BatchIds=fd.getAll('BatchIds');closeModal();enqueue('saveStudent',{student},'Student uploaded to Google Sheets.');}); };
+    window.viewStudent = async function(roll){ try{ const d=await api('getStudent',{roll}); const s=d.student; openModal('Student Profile', `<div class="grid"><div><h2>${esc(s.FullName)}</h2><p>Roll ${esc(s.Roll)} - Class ${esc(s.Class)} - Due ${money(d.payable.totalPayable)}</p></div><div class="card"><h3>Payment Timeline</h3><div class="timeline">${paymentItems(d.payments)}</div></div></div>`); }catch(e){toast(e.message,'error')} };
+    window.openBatchForm = function(id=''){ const b=state.batches.find(x=>String(x.BatchID)===String(id))||{}; openModal(id?'Edit Batch':'Add Batch', `<form id="batchForm" class="form"><label>Batch ID <input name="BatchID" value="${esc(b.BatchID)}" placeholder="Auto if blank"></label><label>Batch Name <input name="BatchName" value="${esc(b.BatchName)}" required></label><label>Class <input name="Class" value="${esc(b.Class)}" required></label><label>Subject Type <select name="SubjectType"><option>ICT</option><option>English</option><option>Both</option><option>Others</option></select></label><label>Monthly Tuition Fee <input name="MonthlyTuitionFee" type="number" min="0" step="0.01" value="${esc(b.MonthlyTuitionFee||0)}"></label><label>Material Fee <input name="MaterialFee" type="number" min="0" step="0.01" value="${esc(b.MaterialFee||0)}"></label><label>Exam Fee <input name="ExamFee" type="number" min="0" step="0.01" value="${esc(b.ExamFee||0)}"></label><label>Other Fees <input name="OtherFees" type="number" min="0" step="0.01" value="${esc(b.OtherFees||0)}"></label><label>Schedule <input name="Schedule" value="${esc(b.Schedule)}"></label><label>Status <select name="Active"><option>Active</option><option>Inactive</option></select></label><label style="grid-column:1/-1">Comment <textarea name="Comment">${esc(b.Comment)}</textarea></label><button class="btn primary" type="submit">Save Batch</button></form>`); const f=$('batchForm'); f.SubjectType.value=b.SubjectType||'ICT'; f.Active.value=b.Active||'Active'; f.addEventListener('submit',e=>{e.preventDefault();closeModal();enqueue('saveBatch',{batch:Object.fromEntries(new FormData(e.target).entries())},'Batch uploaded to Google Sheets.');}); };
+    window.openFeeForm = function(id=''){ const f0=state.fees.find(x=>String(x.FeeID)===String(id))||{}; openModal(id?'Edit Fee Structure':'Add Fee Structure', `<form id="feeForm" class="form"><input type="hidden" name="FeeID" value="${esc(f0.FeeID)}"><label>Scope Type <select name="ScopeType"><option>Class</option><option>Batch</option><option>Student</option></select></label><label>Scope Value <input name="ScopeValue" value="${esc(f0.ScopeValue)}" required></label><label>Tuition Fee <input name="TuitionFee" type="number" min="0" step="0.01" value="${esc(f0.TuitionFee||0)}"></label><label>Material Fee <input name="MaterialFee" type="number" min="0" step="0.01" value="${esc(f0.MaterialFee||0)}"></label><label>Exam Fee <input name="ExamFee" type="number" min="0" step="0.01" value="${esc(f0.ExamFee||0)}"></label><label>Other Fees <input name="OtherFees" type="number" min="0" step="0.01" value="${esc(f0.OtherFees||0)}"></label><label>Effective From <input name="EffectiveFrom" type="date" value="${esc(String(f0.EffectiveFrom||'').slice(0,10))}"></label><label>Status <select name="Active"><option>Active</option><option>Inactive</option></select></label><label style="grid-column:1/-1">Comment <textarea name="Comment">${esc(f0.Comment)}</textarea></label><button class="btn primary" type="submit">Save Fee</button></form>`); const f=$('feeForm'); f.ScopeType.value=f0.ScopeType||'Class'; f.Active.value=f0.Active||'Active'; f.addEventListener('submit',e=>{e.preventDefault();closeModal();enqueue('saveFeeStructure',{fee:Object.fromEntries(new FormData(e.target).entries())},'Fee structure uploaded to Google Sheets.');}); };
+
+    async function loadPayable(){ const roll=$('payRoll').value.trim(); if(!/^\d{6}$/.test(roll)) return; try{ const profile=await api('getStudent',{roll}); const p=(await api('calculatePayable',{roll,month:$('payMonth').value,year:$('payYear').value})).payable; $('payableBox').innerHTML=`<h3>${esc(profile.student.FullName)} - Roll ${esc(roll)}</h3><dl style="display:grid;grid-template-columns:150px 1fr;gap:8px"><dt>Previous Due</dt><dd>${money(p.previousDue)}</dd><dt>Current Charges</dt><dd>${money(p.currentCharges)}</dd><dt>Discount</dt><dd>${money(p.discountAmount)}</dd><dt>Total Payable</dt><dd>${money(p.totalPayable)}</dd></dl><button class="btn primary" onclick="document.getElementById('payAmount').value='${p.totalPayable}'">Fill Full Amount</button>`; $('paymentTimeline').innerHTML=paymentItems(profile.payments); }catch(e){toast(e.message,'error')} }
+    function paymentItems(payments=[]){ return payments.map(p=>`<div class="item"><strong>${esc(p.InvoiceID)} - ${money(p.PaidAmount)}</strong><span>${esc(p.PaymentDateTime)} - ${esc(p.Category)} - ${esc(p.PaymentMethod)} - Due ${money(p.RemainingDue)}</span><br><button class="btn" style="margin-top:8px" onclick="openInvoice('${esc(p.InvoiceID)}')">Open Invoice</button></div>`).join('') || '<div class="empty">No payment history found.</div>'; }
+    function recordPayment(e){ e.preventDefault(); const payment=Object.fromEntries(new FormData(e.target).entries()); e.target.reset(); fillMonths(); enqueue('recordPayment',{payment},'Payment uploaded and invoice generated.',data=>{ const id=data?.invoice?.invoice?.InvoiceID; if(id) openInvoice(id); }); }
+    function recordManualDue(e){ e.preventDefault(); const due=Object.fromEntries(new FormData(e.target).entries()); e.target.reset(); fillMonths(); enqueue('addManualDue',{due},'Manual due uploaded to Google Sheets.',data=>{ const id=data?.invoice?.invoice?.InvoiceID; if(id) openInvoice(id); }); }
+
+    window.openInvoice = async function(invoiceId){ try{ const d=await api('getInvoice',{invoiceId}); showSection('invoices'); renderInvoice(d.invoice); closeModal(); }catch(e){toast(e.message,'error')} };
+    function renderInvoice(d){ const inv=d.invoice,p=d.payment||{},s=d.student||{},set=d.settings||{},logo=set.LogoUrl?`<img src="${esc(set.LogoUrl)}" alt="Logo">`:'IC'; $('invoiceResult').innerHTML=`<div class="actions no-print" style="margin-bottom:12px"><button class="btn primary" onclick="printInvoice()">Print Invoice</button><a class="btn" href="${esc(d.verificationUrl)}" target="_blank">Verify</a></div><div id="invoicePrintArea" class="invoice"><div class="invoice-top"><div class="invoice-brand"><div class="invoice-logo">${logo}</div><div><h2>${esc(set.CenterName||'Ideal Coaching Center')}</h2><small>${esc(set.Address||'')}</small><small>${esc(set.Phone||'')} ${set.Email?' - '+esc(set.Email):''}</small></div></div><div><h2>Invoice</h2><dl><dt>Invoice No</dt><dd>${esc(inv.InvoiceID)}</dd><dt>Date</dt><dd>${esc(inv.InvoiceDateTime)}</dd><dt>Status</dt><dd>${esc(inv.Status)}</dd></dl></div></div><div class="invoice-grid"><div class="box"><h3>Student Information</h3><dl><dt>Name</dt><dd>${esc(s.FullName)}</dd><dt>Roll</dt><dd>${esc(s.Roll)}</dd><dt>Class</dt><dd>${esc(s.Class)}</dd><dt>Subject</dt><dd>${esc(s.SubjectType)}</dd><dt>Batch</dt><dd>${(d.batches||[]).map(b=>esc(b.BatchName)).join(', ')}</dd></dl></div><div class="box"><h3>Payment Information</h3><dl><dt>Method</dt><dd>${esc(p.PaymentMethod)}</dd><dt>Category</dt><dd>${esc(p.Category)}</dd><dt>Month</dt><dd>${months[Number(p.Month||1)-1]} ${esc(p.Year)}</dd><dt>Time</dt><dd>${esc(inv.InvoiceDateTime)}</dd></dl></div></div><table><thead><tr><th>Description</th><th>Amount</th></tr></thead><tbody><tr><td>Previous Due</td><td>${money(inv.PreviousDue)}</td></tr><tr><td>Current Charges</td><td>${money(inv.CurrentCharges)}</td></tr><tr><td>Discount</td><td>- ${money(inv.DiscountAmount)}</td></tr><tr><td>Paid Amount</td><td>${money(inv.PaidAmount)}</td></tr></tbody><tfoot><tr><td>Remaining Due</td><td>${money(inv.RemainingDue)}</td></tr></tfoot></table><div class="invoice-bottom"><div class="qr"><img src="${esc(d.qrImageUrl)}" alt="QR Code"><small>Scan to verify payment</small></div><div><small>Verification URL</small><br><strong>${esc(d.verificationUrl)}</strong></div><div class="sign">${esc(set.AuthorizedSignatureName||'Authorized Signature')}</div></div></div>`; }
+    window.printInvoice = function(){ const inv=$('invoicePrintArea'); if(!inv) return toast('Open an invoice first.','error'); const w=window.open('','_blank','width=900,height=700'); if(!w) return toast('Please allow popups to print invoice.','error'); const styles=[...document.querySelectorAll('style')].map(s=>s.textContent).join('\n'); w.document.write(`<!doctype html><html><head><title>Invoice</title><style>${styles}body{background:#fff;padding:20px}.invoice{box-shadow:none;max-width:850px;margin:auto}@media print{body{padding:0}.invoice{border:0}}</style></head><body>${inv.outerHTML}</body></html>`); w.document.close(); w.focus(); setTimeout(()=>{w.print(); setTimeout(()=>w.close(),600);},350); };
+    async function searchInvoice(){ const q=$('invoiceSearch').value.trim(); if(!q) return; if(/^\d{6}$/.test(q)){ try{ const d=await api('getStudent',{roll:q}); const latest=(d.invoices||[])[0]; if(!latest) return toast('No invoice found for this roll.','error'); openInvoice(latest.InvoiceID); }catch(e){toast(e.message,'error')} } else openInvoice(q); }
+
+    async function generateReport(e){ e.preventDefault(); try{ const fd=new FormData(e.target); const data=await api('generateReport',{reportType:fd.get('reportType'),filters:{month:fd.get('month'),year:fd.get('year')}}); state.report=data.report; renderReport(data.report); }catch(err){toast(err.message,'error')} }
+    function renderReport(r){ const rows=r.rows||[], keys=Object.keys(rows[0]||r.summary||{}); $('reportResult').innerHTML=`<h3>${esc(r.reportType)} - ${months[Number(r.month||1)-1]} ${esc(r.year)}</h3><p>Generated at ${esc(r.generatedAt||'')}</p><div class="table-wrap"><table><thead><tr>${keys.map(k=>`<th>${esc(k)}</th>`).join('')}</tr></thead><tbody>${rows.length?rows.map(row=>`<tr>${keys.map(k=>`<td>${esc(row[k])}</td>`).join('')}</tr>`).join(''):`<tr>${keys.map(k=>`<td>${esc(r.summary[k])}</td>`).join('')}</tr>`}</tbody></table></div>`; }
+    function exportCsv(){ if(!state.report) return toast('Generate a report first.','error'); const rows=state.report.rows||[]; if(!rows.length) return toast('No rows to export.','error'); const keys=Object.keys(rows[0]); const csv=[keys.join(','),...rows.map(r=>keys.map(k=>`"${String(r[k]??'').replace(/"/g,'""')}"`).join(','))].join('\n'); const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'})); a.download=state.report.reportType.replace(/\W+/g,'-')+'.csv'; a.click(); URL.revokeObjectURL(a.href); }
+    function fillSettings(){ const f=$('settingsForm'); Object.keys(state.settings||{}).forEach(k=>{ if(f.elements[k]) f.elements[k].value=state.settings[k]||''; }); }
+
+    function showSection(id){ document.querySelectorAll('.section').forEach(s=>s.classList.toggle('active',s.id===id)); document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.section===id)); $('pageTitle').textContent=document.querySelector(`.nav button[data-section="${id}"]`)?.textContent||'Dashboard'; document.body.classList.remove('menu-open'); if(id==='dashboard') setTimeout(()=>drawChart(state.dashboard?.charts?.monthlyCollection||[]),80); }
+    function bind(){
+      $('loginForm').addEventListener('submit',async e=>{ e.preventDefault(); try{ const d=await api('login',{username:$('loginUsername').value,password:$('loginPassword').value}); state.token=d.token; localStorage.setItem('icc_token',state.token); toast('Login successful.','success'); await bootstrap(); }catch(err){toast(err.message,'error')} });
+      $('nav').addEventListener('click',e=>{ const b=e.target.closest('button[data-section]'); if(b) showSection(b.dataset.section); });
+      $('menuBtn').onclick=()=>document.body.classList.toggle('menu-open'); $('refreshBtn').onclick=()=>bootstrap().catch(()=>{}); $('syncNowBtn').onclick=()=>syncQueue(); $('logoutBtn').onclick=async()=>{try{await api('logout')}catch(e){} showLogin();};
+      $('themeBtn').onclick=()=>{ const dark=document.documentElement.dataset.theme!=='dark'; document.documentElement.dataset.theme=dark?'dark':'light'; localStorage.setItem('icc_theme',dark?'dark':'light'); renderDashboard(); };
+      $('closeModal').onclick=closeModal; $('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal();}); $('addStudentBtn').onclick=()=>openStudentForm(); $('addBatchBtn').onclick=()=>openBatchForm(); $('addFeeBtn').onclick=()=>openFeeForm();
+      ['studentFilterRoll','studentFilterClass','studentFilterDue'].forEach(id=>$(id).addEventListener('input',renderStudents));
+      const quiet=debounce(()=>{ if($('payRoll').value.length===6) loadPayable(); },500); $('payRoll').addEventListener('input',quiet); $('payMonth').addEventListener('change',quiet); $('payYear').addEventListener('input',quiet); $('checkPayableBtn').onclick=loadPayable; $('paymentForm').addEventListener('submit',recordPayment); $('manualDueForm').addEventListener('submit',recordManualDue);
+      $('invoiceSearchBtn').onclick=searchInvoice; $('reportForm').addEventListener('submit',generateReport); $('monthlyFeeBtn').onclick=async()=>{ try{ const d=await api('generateMonthlyFees',{month:$('reportMonth').value,year:$('reportYear').value}); state.report={reportType:'Monthly Fee Generation',month:d.month,year:d.year,rows:d.rows,summary:d.summary,generatedAt:new Date().toLocaleString()}; renderReport(state.report); }catch(e){toast(e.message,'error')} };
+      $('expenseForm').addEventListener('submit',e=>{ e.preventDefault(); enqueue('recordExpense',{expense:Object.fromEntries(new FormData(e.target).entries())},'Expense uploaded to Google Sheets.'); e.target.reset(); });
+      $('settingsForm').addEventListener('submit',e=>{ e.preventDefault(); enqueue('saveSettings',{settings:Object.fromEntries(new FormData(e.target).entries())},'Settings uploaded to Google Sheets.'); });
+      $('backupBtn').onclick=async()=>{ try{ const d=await api('createBackupSnapshot'); toast('Backup created.','success'); window.open(d.backupUrl,'_blank'); }catch(e){toast(e.message,'error')} };
+      $('printReportBtn').onclick=()=>window.print(); $('csvReportBtn').onclick=exportCsv; window.addEventListener('resize',()=>renderDashboard());
+    }
+    function registerOfflineApp(){ if('serviceWorker' in navigator){ navigator.serviceWorker.register('./service-worker.js').catch(()=>{}); } }
+    function start(){ registerOfflineApp(); document.documentElement.dataset.theme=localStorage.getItem('icc_theme')||'light'; fillMonths(); bind(); syncBadge(); window.addEventListener('online',()=>{toast('Internet is back. Syncing saved work.','success'); syncBadge(); syncQueue(); bootstrap(false).catch(()=>{});}); window.addEventListener('offline',()=>{toast('Offline mode enabled. New work will be saved in this browser.','error'); syncBadge();}); if(state.token) bootstrap(false).catch(()=>{ if(!loadOfflineCache()) showLogin(); }); }
+    start();
+  </script>
+</body>
+</html>
